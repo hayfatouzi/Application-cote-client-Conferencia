@@ -49,6 +49,21 @@
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
 }
 
+.conf-card.selected {
+  border-color: #6798d4;
+  box-shadow: 0 3px 10px rgb(26 58 99 / 12%);
+}
+
+.conf-title {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
 .conf-card h3 {
   margin: 0 0 16px;
   color: #1a3a63;

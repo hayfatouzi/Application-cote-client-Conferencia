@@ -2,16 +2,17 @@ import { Component } from '@angular/core';
 import { DatePipe, NgClass, UpperCasePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Conference } from '../../Model/conferencia';
+import { ConfDetails } from '../conf-details/conf-details';
 
 @Component({
   selector: 'app-conference-list',
-  imports: [DatePipe, FormsModule, NgClass, UpperCasePipe],
+  imports: [DatePipe, NgClass, UpperCasePipe, FormsModule, ConfDetails],
   templateUrl: './conference-list.html',
   styleUrl: './conference-list.css',
 })
 export class ConferenceList {
   searchTerm = '';
-
+  selectedConference: Conference | null = null;
   conferences: Conference[] = [
 
   {

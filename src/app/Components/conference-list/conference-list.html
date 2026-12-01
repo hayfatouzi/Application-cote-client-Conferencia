@@ -20,14 +20,21 @@
 
     <div class="grid">
       @for (elt of visibleConferences; track elt.id) {
-      <article class="conf-card">
-        <h3>{{ elt.title | uppercase }}</h3>
-        <p><strong>Date :</strong> {{ elt.date | date:'shortDate' }}</p>
+      <article class="conf-card"
+        [class.selected]="selectedConference === elt"
+        (click)="selectedConference = elt">
+        <h3>
+          <button type="button" class="conf-title" [attr.aria-pressed]="selectedConference === elt">
+            {{ elt.title | uppercase }}
+          </button>
+        </h3>
+        <p><strong>Date :</strong> {{ elt.date | date:'dd/MM/yyyy' }}</p>
         <p><strong>Lieu :</strong> {{ elt.place }}</p>
         <p><strong>Places restantes :</strong> {{ getRemainingPlaces(elt) }}</p>
         <p class="details">{{ elt.description }}</p>
         <p class="details">Participants : {{ elt.nbParticipants }}</p>
         <button
+          type="button"
           class="btn"
           [ngClass]="{
             'btn-available': getRemainingPlaces(elt) >= 10,
@@ -35,7 +42,7 @@
             'btn-full': getRemainingPlaces(elt) === 0
           }"
           [disabled]="getRemainingPlaces(elt) === 0"
-          (click)="inscribe(elt)"
+          (click)="$event.stopPropagation(); inscribe(elt)"
         >
           {{ getRemainingPlaces(elt) === 0 ? 'Complet' : 'S\'inscrire' }}
         </button>
@@ -46,5 +53,9 @@
       </p>
       }
     </div>
+    <app-conf-details
+      [conference]="selectedConference"
+      (registrationRequested)="inscribe($event)"
+    />
   </div>
-</section> 
+</section>

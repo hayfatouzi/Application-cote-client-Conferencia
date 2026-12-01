@@ -1,0 +1,25 @@
+<section class="detail-panel" aria-labelledby="conference-detail-title">
+  <span class="detail-icon" aria-hidden="true">🎤</span>
+  <div>
+    <h2 id="conference-detail-title">Détail de la conférence</h2>
+    <div aria-live="polite">
+      @if (conference(); as selected) {
+        @let remaining = selected.maxParticipants - selected.nbParticipants;
+        <p class="detail-status">Conférence sélectionnée depuis la liste.</p>
+        <p><strong>Titre :</strong> {{ selected.title }}</p>
+        <p><strong>Description :</strong> {{ selected.description }}</p>
+        <p><strong>Lieu :</strong> {{ selected.place }}</p>
+        <p><strong>Date :</strong> {{ selected.date | date:'yyyy-MM-dd' }}</p>
+        <p><strong>Places disponibles :</strong> {{ remaining }}</p>
+      } @else {
+        <p>Sélectionnez une conférence pour afficher ses détails.</p>
+      }
+    </div>
+    @if (conference(); as selected) {
+      <button type="button" [disabled]="selected.nbParticipants >= selected.maxParticipants"
+        (click)="registrationRequested.emit(selected)">
+        {{ selected.nbParticipants >= selected.maxParticipants ? 'Complet' : "S'inscrire" }}
+      </button>
+    }
+  </div>
+</section>
